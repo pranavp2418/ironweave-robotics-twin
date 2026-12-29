@@ -1,0 +1,1 @@
+{"name":"ironweave-robotics-twin","version":"1.0.0","type":"module","private":true,"scripts":{"test":"node --test tests/engine.test.js","benchmark":"node tests/benchmark.js","serve":"python -m http.server 8080 --directory web","build":"node scripts/build.mjs"},"engines":{"node":">=20"}}

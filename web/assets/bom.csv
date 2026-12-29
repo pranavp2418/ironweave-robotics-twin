@@ -1,0 +1,27 @@
+part,quantity,material_or_component,status
+base_plate,1,6061-T6 aluminum concept,CONCEPT / NOT SOURCED
+longitudinal_rail_L,1,Aluminum extrusion,CONCEPT / NOT SOURCED
+drive_motor_L,1,48 V BLDC (placeholder),CONCEPT / NOT SOURCED
+gearbox_L,1,12:1 gearbox (placeholder),CONCEPT / NOT SOURCED
+drive_tire_L,1,Polyurethane,CONCEPT / NOT SOURCED
+hub_L,1,Steel / aluminum concept,CONCEPT / NOT SOURCED
+caster_L_0,1,Caster wheel placeholder,CONCEPT / NOT SOURCED
+caster_L_1,1,Caster wheel placeholder,CONCEPT / NOT SOURCED
+longitudinal_rail_R,1,Aluminum extrusion,CONCEPT / NOT SOURCED
+drive_motor_R,1,48 V BLDC (placeholder),CONCEPT / NOT SOURCED
+gearbox_R,1,12:1 gearbox (placeholder),CONCEPT / NOT SOURCED
+drive_tire_R,1,Polyurethane,CONCEPT / NOT SOURCED
+hub_R,1,Steel / aluminum concept,CONCEPT / NOT SOURCED
+caster_R_0,1,Caster wheel placeholder,CONCEPT / NOT SOURCED
+caster_R_1,1,Caster wheel placeholder,CONCEPT / NOT SOURCED
+front_crossbar,1,Aluminum extrusion,CONCEPT / NOT SOURCED
+rear_crossbar,1,Aluminum extrusion,CONCEPT / NOT SOURCED
+battery_pack,1,48 V / 20 Ah Li-ion concept,CONCEPT / NOT SOURCED
+controller_enclosure,1,Control PCB enclosure,CONCEPT / NOT SOURCED
+cover,1,Formed sheet metal,CONCEPT / NOT SOURCED
+bumper_-1,1,Elastomer bumper,CONCEPT / NOT SOURCED
+bumper_1,1,Elastomer bumper,CONCEPT / NOT SOURCED
+lift_plate,1,Aluminum lift platform,CONCEPT / NOT SOURCED
+sensor_mast,1,Sensor support,CONCEPT / NOT SOURCED
+lidar_enclosure,1,2D LiDAR placeholder,CONCEPT / NOT SOURCED
+lidar_cap,1,Polycarbonate cover,CONCEPT / NOT SOURCED

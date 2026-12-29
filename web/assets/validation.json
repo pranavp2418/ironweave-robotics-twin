@@ -1,0 +1,49 @@
+{
+  "model": "deterministic discrete grid simulation",
+  "seed": 42,
+  "steps": 360,
+  "notProductionBenchmark": true,
+  "comparison": [
+    {
+      "mode": "FIFO",
+      "completed": 35,
+      "queued": 20,
+      "active": 8,
+      "faults": 0,
+      "cph": 150,
+      "util": 100,
+      "soc": 72,
+      "energy": 40.73361111111101,
+      "latency": 56,
+      "wait": 1537,
+      "replans": 1652,
+      "collision": 0,
+      "safety": 0,
+      "generated": 63
+    },
+    {
+      "mode": "Adaptive",
+      "completed": 58,
+      "queued": 0,
+      "active": 5,
+      "faults": 0,
+      "cph": 600,
+      "util": 63,
+      "soc": 66,
+      "energy": 56.865555555555524,
+      "latency": 45,
+      "wait": 475,
+      "replans": 656,
+      "collision": 0,
+      "safety": 0,
+      "generated": 63
+    }
+  ],
+  "acceptance": {
+    "collisions": 0,
+    "uniqueFinalCells": 8,
+    "units": 8,
+    "stockBounds": true,
+    "completed": 58
+  }
+}

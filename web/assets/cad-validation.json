@@ -1,0 +1,17 @@
+{
+  "units": "mm",
+  "parameters": {
+    "width_mm": 720,
+    "length_mm": 920,
+    "wheel_radius_mm": 120,
+    "payload_kg": 32
+  },
+  "part_count": 26,
+  "all_solids_valid": true,
+  "bounding_box_mm": {
+    "x": 826.25,
+    "y": 923.0,
+    "z": 403.34
+  },
+  "geometry_check": "CAD kernel topology and positive volume only; no structural FEA, clearances, tolerance stack, manufacturability or physical validation."
+}

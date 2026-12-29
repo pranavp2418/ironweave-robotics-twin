@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<meta name="description" content="Interactive robotics digital twin with autonomous fleet orchestration, fault recovery, parametric CAD engineering and measurable warehouse operations.">
+<title>IRONWEAVE | Warehouse Robotics Twin</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#" class="brand" aria-label="Ironweave home"><span class="mark"><i></i><i></i><i></i></span><span>IRON<span class="accent">WEAVE</span><small>ROBOTICS DIGITAL TWIN</small></span></a>
+  <div class="top-mid"><span class="site-icon">◈</span><span><b>Fulfillment Lab</b><small>IW-FC-01 · simulated facility</small></span></div>
+  <div class="top-right"><span class="badge live" id="simBadge"><i></i> SIMULATION LIVE</span><a class="git-link" href="https://github.com/pranavp2418/ironweave-robotics-twin" target="_blank" rel="noopener">Source ↗</a></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="side-label">CONTROL ROOM</div>
+  <nav id="nav">
+    <button class="nav-btn active" data-view="mission"><span>▦</span> Live operations</button>
+    <button class="nav-btn" data-view="fleet"><span>⬡</span> Fleet & dispatch</button>
+    <button class="nav-btn" data-view="engineering"><span>◇</span> CAD & mechanics</button>
+    <button class="nav-btn" data-view="service"><span>⊕</span> Service & safety</button>
+    <button class="nav-btn" data-view="analytics"><span>▥</span> Performance</button>
+    <button class="nav-btn" data-view="architecture"><span>▤</span> Architecture</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="side-label">TWIN STATUS</div>
+    <div class="status-line"><span><i class="led"></i> Fleet controller</span><b>ONLINE</b></div>
+    <div class="status-line"><span><i class="led"></i> WMS interface</span><b>SIM</b></div>
+    <div class="status-line"><span><i class="led"></i> Safety model</span><b>ARMED</b></div>
+    <div class="divider"></div>
+    <p>Independent engineering prototype.<br>Simulated equipment only.</p>
+    <a class="muted-link" href="https://impranavpatel.com/" target="_blank" rel="noopener">Pranav Patel ↗</a>
+  </div>
+</aside>
+<main>
+  <div class="page-heading">
+    <div><div class="eyebrow" id="pageEyebrow">WAREHOUSE CONTROL SYSTEM</div><h1 id="pageTitle">Live operations</h1><p id="pageDesc">Autonomous material flow from receipt to storage and fulfillment.</p></div>
+    <div class="sim-controls">
+      <div class="sim-time"><small>SIM TIME</small><strong id="clock">00:00:00</strong></div>
+      <button id="play" class="btn primary" aria-label="Pause simulation">Ⅱ <span>Pause</span></button>
+      <select id="speed" aria-label="Simulation speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+      <button id="reset" class="btn icon-btn" title="Reset simulation" aria-label="Reset simulation">↻</button>
+    </div>
+  </div>
+  <section id="kpis" class="kpi-grid">
+    <article><div class="kpi-title">Completed orders <span class="kpi-icon">↗</span></div><div class="kpi-main" id="kCompleted">0</div><div class="kpi-foot"><span class="accent" id="kRate">0</span> cases / hour · rolling</div></article>
+    <article><div class="kpi-title">Fleet utilization <span class="kpi-icon">⬡</span></div><div class="kpi-main" id="kFleet">0%</div><div class="kpi-foot" id="kActive">0 / 8 assigned</div><div class="bar tiny"><i id="utilbar"></i></div></article>
+    <article><div class="kpi-title">Order backlog <span class="kpi-icon">▤</span></div><div class="kpi-main" id="kQueue">12</div><div class="kpi-foot">Queued work orders</div></article>
+    <article><div class="kpi-title">Safety interlocks <span class="kpi-icon">⚑</span></div><div class="kpi-main safe" id="kSafety">0<span> collisions</span></div><div class="kpi-foot" id="kFaults">0 faults · 0 stops</div></article>
+  </section>
+  <div id="mission" class="view">
+    <div class="mission-grid">
+      <section class="panel scene-panel">
+        <div class="panel-head"><div><h2>Warehouse digital twin</h2><p>28.75 × 18.75 m · 8 AMRs · 24 pick faces</p></div><div class="panel-toolbar"><button id="iso" class="chip active">3D</button><button id="top" class="chip">Top</button><button id="paths" class="chip active">Routes</button><button id="heat" class="chip">Heat</button><button id="labelsToggle" class="chip active">IDs</button></div></div>
+        <div class="scene-wrap">
+          <canvas id="warehouse" aria-label="Interactive three-dimensional warehouse"></canvas>
+          <div id="robotLabels" class="robot-labels"></div>
+          <div class="viewport-badge"><i class="led"></i> <span id="mapMode">ADAPTIVE DISPATCH</span></div>
+          <div class="map-key"><span><i class="dot" style="--c:#49bca6"></i> Active AMR</span><span><i class="dot" style="--c:#d8b377"></i> Payload</span><span><i class="dot" style="--c:#d96c63"></i> Fault</span><span><i class="dot" style="--c:#386c6d"></i> Charging</span></div>
+          <div class="scene-help">Drag to orbit · Scroll to zoom · Select any robot</div>
+        </div>
+        <div class="scene-footer"><div><span class="small-label">SCENARIO</span><select id="scenario" aria-label="Scenario"><option value="normal">Normal fulfillment</option><option value="surge">Demand surge</option><option value="blocked">Blocked cross-aisle</option><option value="quiet">Low demand</option></select></div><div class="footer-chips"><button class="btn subtle" id="newOrders">＋ 10 orders</button><button class="btn subtle" id="blockCell">Close aisle</button><button class="btn danger" id="estop">■ E-STOP</button></div></div>
+      </section>
+      <section class="panel inspector">
+        <div class="panel-head"><div><h2>Robot inspector</h2><p>Live telemetry and diagnostics</p></div><span class="badge" id="robotState">IDLE</span></div>
+        <div class="inspector-body">
+          <label class="small-label" for="robotSelect">SELECT UNIT</label><select id="robotSelect"></select>
+          <div class="robot-title"><div class="robot-id" id="robotId">IW-01</div><div class="muted">AMR / differential drive</div></div>
+          <div class="telemetry-grid">
+            <div><small>State of charge</small><strong id="rSOC">—</strong><div class="bar"><i id="socbar"></i></div></div>
+            <div><small>Motor temp.</small><strong id="rTemp">—</strong><div class="bar orange"><i id="tempbar"></i></div></div>
+            <div><small>Velocity</small><strong id="rVelocity">—</strong></div>
+            <div><small>Payload</small><strong id="rLoad">—</strong></div>
+          </div>
+          <div class="risk"><div><span class="small-label">PREDICTIVE RISK</span><b id="rRisk">0%</b></div><div class="bar"><i id="riskbar"></i></div><p id="riskExplain">Battery, motor temperature and congestion.</p></div>
+          <div class="detail-lines"><div><span>Assigned mission</span><b id="rTask">—</b></div><div><span>Grid position</span><b id="rPos">—</b></div><div><span>Route remaining</span><b id="rRoute">—</b></div><div><span>Firmware</span><b id="rFw">2.4.0</b></div></div>
+          <div class="inspector-actions"><button class="btn fault" id="inject">⚠ Inject LiDAR fault</button><button class="btn subtle" id="repair" disabled>↻ Recover selected unit</button></div>
+        </div>
+      </section>
+    </div>
+    <div class="lower-grid">
+      <section class="panel"><div class="panel-head"><div><h2>Mission queue</h2><p>Inventory-aware task dispatch</p></div><button class="text-btn" data-go="fleet">View fleet →</button></div><div class="table-wrap"><table><thead><tr><th>WORK ORDER</th><th>TYPE / SKU</th><th>ROBOT</th><th>STATE</th><th>PRIORITY</th></tr></thead><tbody id="missionRows"></tbody></table></div></section>
+      <section class="panel"><div class="panel-head"><div><h2>Event stream</h2><p>System logs and escalation</p></div><button class="text-btn" data-go="service">Diagnostics →</button></div><div class="event-list" id="events"></div></section>
+    </div>
+  </div>
+  <div id="fleet" class="view hidden">
+    <div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>Fleet status</h2><p>Mission state, power and motor telemetry</p></div><select id="dispatchMode" aria-label="Dispatch method"><option value="adaptive">Adaptive assignment</option><option value="fifo">FIFO baseline</option></select></div><div class="table-wrap"><table><thead><tr><th>UNIT</th><th>STATE</th><th>MISSION</th><th>BATTERY</th><th>DRIVE TEMP</th><th>TRAVEL</th><th>ROUTE</th></tr></thead><tbody id="fleetRows"></tbody></table></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Dispatch intelligence</h2><p>Explainable optimization</p></div><span class="badge">HEURISTIC AI</span></div><div class="panel-body"><div class="decision"><label>LAST DECISION</label><h3 id="decisionUnit">Awaiting assignment</h3><p id="decisionScore">—</p></div><div class="formula">score = travel + battery penalty + risk penalty − urgency − queue aging</div><p class="body-copy">A centralized scheduler selects the lowest-cost available robot and task. A* plans routes across passable cells, adds congestion cost and reserves each destination before movement. A blocked or occupied cell forces replanning.</p><div class="detail-lines"><div><span>Route replans</span><b id="dReplans">0</b></div><div><span>Wait steps</span><b id="dWait">0</b></div><div><span>Pending inventory moves</span><b id="dQueue">0</b></div></div><button class="btn primary wide" id="fleetOrders">＋ Generate 10 orders</button></div></section></div>
+    <section class="panel space-top"><div class="panel-head"><div><h2>Warehouse inventory</h2><p>Reservation, putaway and retrieval accounting by pick face</p></div><span class="badge">WMS SIM</span></div><div class="table-wrap"><table><thead><tr><th>BIN</th><th>SKU</th><th>ON HAND</th><th>RESERVED OUT</th><th>RESERVED IN</th><th>CAPACITY</th></tr></thead><tbody id="stockRows"></tbody></table></div></section>
+    <section class="panel space-top"><div class="panel-head"><div><h2>All work orders</h2><p>Queued, assigned and closed missions</p></div><button id="exportOrders" class="btn subtle">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>TYPE</th><th>SKU / BIN</th><th>ROBOT</th><th>STATE</th><th>AGE / CYCLE</th></tr></thead><tbody id="allOrders"></tbody></table></div></section>
+  </div>
+  <div id="engineering" class="view hidden">
+    <div class="content-grid engineering-grid">
+      <section class="panel"><div class="panel-head"><div><h2>IW-AMR-01 · parametric assembly</h2><p>Chassis, differential drive, battery, lift and sensor stack</p></div><div class="panel-toolbar"><button class="chip" id="explode">Explode</button><button class="chip" id="cadReset">Reset view</button></div></div><div class="scene-wrap cad-wrap"><canvas id="cad" aria-label="Interactive 3D robot mechanical design"></canvas><div class="viewport-badge">CONCEPT CAD · mm / kg</div><div class="scene-help">Drag to orbit · Scroll to zoom · Adjust engineering parameters</div></div><div class="cad-downloads"><a class="btn subtle" href="./assets/iw-amr-01.step" download>↓ STEP assembly</a><a class="btn subtle" href="./assets/iw-amr-01.stl" download>↓ STL mesh</a><a class="btn subtle" href="./assets/iw-amr-01.urdf" download>↓ URDF model</a><a class="btn subtle" href="./assets/bom.csv" download>↓ BOM</a></div><p class="disclaimer">Downloadable baseline geometry (720 × 920 mm). Live CAD edits are conceptual until regenerated with the included parametric CAD script.</p></section>
+      <section class="panel"><div class="panel-head"><div><h2>Design envelope</h2><p>Change robot geometry & operating conditions</p></div><span id="designBadge" class="badge">CHECKING</span></div><div class="panel-body params">
+        <div class="range-row"><label for="width">Chassis width <b id="widthVal"></b></label><input type="range" id="width" min="600" max="880" step="20" value="720"></div>
+        <div class="range-row"><label for="length">Chassis length <b id="lengthVal"></b></label><input type="range" id="length" min="740" max="1080" step="20" value="920"></div>
+        <div class="range-row"><label for="payload">Payload mass <b id="payloadVal"></b></label><input type="range" id="payload" min="0" max="80" step="2" value="32"></div>
+        <div class="range-row"><label for="radius">Wheel radius <b id="radiusVal"></b></label><input type="range" id="radius" min="90" max="150" step="5" value="120"></div>
+        <div class="range-row"><label for="velocity">Target speed <b id="velocityVal"></b></label><input type="range" id="velocity" min="0.4" max="1.8" step=".1" value="1.2"></div>
+        <div class="range-row"><label for="acceleration">Acceleration <b id="accelerationVal"></b></label><input type="range" id="acceleration" min=".2" max="1.2" step=".05" value=".65"></div>
+        <div class="range-row"><label for="grade">Floor grade <b id="gradeVal"></b></label><input type="range" id="grade" min="0" max="5" step=".5" value="1.5"></div>
+        <button class="btn primary wide" id="optimizeDesign">✧ Auto-size design</button><div class="callout" id="optimizerStatus">Search the constrained CAD design space for a compact, feasible concept.</div><button class="btn subtle wide space-top" id="applyDesign">Apply envelope to fleet</button><button class="btn subtle wide space-top" id="exportDesign">↓ Export design parameters</button>
+      </div></section>
+    </div>
+    <section class="panel space-top"><div class="panel-head"><div><h2>Mechanical sizing & limits</h2><p>First-order model, not certified design or FEA</p></div><span class="badge">ANALYTICAL MODEL</span></div><div id="mechResults" class="eng-results"></div><div class="panel-body body-copy" id="mechNotes"></div></section>
+    <section class="panel space-top"><div class="panel-head"><div><h2>Mechatronics architecture</h2><p>Interfaces and controls</p></div></div><div class="architecture-strip"><article><b>01 · Perception</b><p>2D LiDAR concept, wheel encoders and motor temperature telemetry.</p></article><article><b>02 · Control</b><p>Safety state machine, route following, differential-drive inverse kinematics.</p></article><article><b>03 · Actuation</b><p>Two geared wheel motors, caster support, lift plate and drive inhibit.</p></article><article><b>04 · Energy</b><p>48 V battery concept, current/temperature monitoring and charge docking.</p></article></div></section>
+  </div>
+  <div id="service" class="view hidden">
+    <div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>Fault injection & recovery</h2><p>Exercise interlocks; maintain work order identity</p></div><span class="badge" id="serviceSafety">INTERLOCK READY</span></div><div class="panel-body"><label class="small-label">TARGET UNIT</label><select id="serviceRobot"></select><label class="small-label space-label">SIMULATED FAULT</label><select id="faultType"><option value="LIDAR_TIMEOUT">LiDAR heartbeat timeout</option><option value="DRIVE_OVERTEMP">Drive overtemperature</option><option value="LOW_VOLTAGE">Battery undervoltage</option><option value="COMM_TIMEOUT">Network heartbeat loss</option></select><div class="service-actions"><button class="btn fault" id="injectService">Inject fault</button><button class="btn primary" id="repairService">Acknowledge & recover</button><button class="btn danger" id="estopService">Emergency stop fleet</button></div><div class="incident-box" id="incident"><h3>No active incident</h3><p>Inject a fault to observe a simulated stop and diagnostic sequence.</p></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Upgrade rollout</h2><p>Service readiness and staged commissioning</p></div></div><div class="panel-body"><p class="body-copy">A unit must be idle or charging before staging the simulated firmware upgrade. Dispatch excludes the unit during its service dwell.</p><div class="detail-lines"><div><span>Current unit</span><b id="svcUnit">IW-01</b></div><div><span>Installed</span><b id="svcFw">2.4.0</b></div><div><span>Target</span><b>2.5.0</b></div><div><span>Service gate</span><b id="svcGate">—</b></div></div><button id="upgrade" class="btn primary wide">Stage validated upgrade</button><div id="upgradeStatus" class="callout">Waiting for idle or charging unit.</div></div></section></div>
+    <div class="content-grid space-top"><section class="panel"><div class="panel-head"><div><h2>Commissioning checklist</h2><p>Project execution acceptance gates · demo only</p></div><button id="runChecks" class="btn primary">Run acceptance checks</button></div><div id="checks" class="check-list"></div></section><section class="panel"><div class="panel-head"><div><h2>Incident history</h2><p>Diagnostics & release record</p></div><button id="exportLog" class="btn subtle">Export JSON</button></div><div id="serviceEvents" class="event-list tall"></div></section></div>
+  </div>
+  <div id="analytics" class="view hidden">
+    <div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>Throughput & utilization</h2><p>Measured from the running discrete simulation</p></div><span class="badge">ROLLING</span></div><div class="chart-wrap"><canvas id="chart" aria-label="Live throughput chart"></canvas></div><div class="panel-body"><div class="detail-lines"><div><span>Average order cycle</span><b id="aCycle">—</b></div><div><span>Simulated energy use</span><b id="aEnergy">—</b></div><div><span>Mean state of charge</span><b id="aSOC">—</b></div></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Adaptive vs. FIFO benchmark</h2><p>Same initial seed · 360 simulated seconds</p></div><button id="benchmark" class="btn primary">Run benchmark</button></div><div class="panel-body" id="benchmarkResults"><p class="body-copy">Run a reproducible A/B experiment in a separate simulation instance. Compare completed orders, cycle time, congestion waits and safety invariants.</p></div></section></div>
+    <section class="panel space-top"><div class="panel-head"><div><h2>Operational tradeoffs</h2><p>Use measured evidence to recommend decisions</p></div></div><div class="panel-body"><p class="body-copy">Run a demand surge, close an aisle, or inject a fault and examine backlog, utilization, and cycle time. Compare the adaptive assignment policy to FIFO; increased throughput can come with higher energy or battery consumption, so outcomes are reported without assuming adaptive is always superior. The model is deterministic and uses accelerated simulation time.</p></div></section>
+  </div>
+  <div id="architecture" class="view hidden">
+    <section class="panel"><div class="panel-head"><div><h2>End-to-end system architecture</h2><p>Independent educational prototype; not affiliated with a robotics vendor</p></div><a class="btn subtle" href="https://github.com/pranavp2418/ironweave-robotics-twin" target="_blank" rel="noopener">Repository ↗</a></div><div class="architecture-strip big"><article><span>WAREHOUSE MANAGEMENT</span><b>Order + inventory</b><p>Pick / putaway demand, stock reservation and completion accounting.</p></article><article><span>FLEET MANAGEMENT</span><b>Adaptive dispatch</b><p>Cost-based assignments, A* routing, traffic penalties and charging.</p></article><article><span>ROBOT CONTROLLER</span><b>State machine</b><p>Travel, pick, drop, charge, fault, maintenance and release.</p></article><article><span>PHYSICAL TWIN</span><b>3D & mechanics</b><p>WebGL geometry, parametric CAD, differential-drive sizing.</p></article><article><span>OPERATIONS CENTER</span><b>Observe + recover</b><p>Telemetry, diagnostics, work orders, safety events and validation.</p></article></div></section>
+    <div class="content-grid space-top"><section class="panel"><div class="panel-head"><h2>Controls & assumptions</h2></div><div class="panel-body body-copy"><p>Simulation advances in one-second steps of 1.25 m cells. The occupancy interlock reserves all start cells and each accepted destination. This prevents same-cell collisions and edge swaps in the discrete model, not in physical machinery.</p><p>The “AI” layer is an explainable routing and assignment heuristic, not trained machine learning. Risk score derives from battery, temperature and congestion. No external AI service is required.</p><p>Battery drain is accelerated to make charging visible during a demo. CAD geometry and calculations are concept-level; they are not FEA, real LiDAR models or safety certifications.</p></div></section><section class="panel"><div class="panel-head"><h2>Engineering deliverables</h2></div><div class="panel-body downloads-list"><a href="./assets/iw-amr-01.step" download>STEP · baseline assembly <span>↓</span></a><a href="./assets/iw-amr-01.stl" download>STL · tessellated robot geometry <span>↓</span></a><a href="./assets/iw-amr-01.urdf" download>URDF · links and joints <span>↓</span></a><a href="./assets/bom.csv" download>CSV · bill of materials <span>↓</span></a><a href="./assets/validation.json" download>JSON · reproducible validation results <span>↓</span></a><a href="https://github.com/pranavp2418/ironweave-robotics-twin" target="_blank" rel="noopener">Source · CAD generator, tests, engineering docs <span>↗</span></a></div></section></div>
+  </div>
+  <footer class="main-footer"><span>IRONWEAVE / v1.0 · independent portfolio simulation</span><span>Designed for inspection, learning and demonstration · no physical control bindings</span></footer>
+</main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

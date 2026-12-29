@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- SI units; concept robot description with approximate inertials; not a ROS driver. -->
+<robot name="iw_amr_01">
+<link name="base_link"><inertial><origin xyz="0 0 0"/><mass value="46"/><inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/></inertial><visual><origin xyz="0 0 0.15"/><geometry><box size="0.72 0.92 0.22"/></geometry></visual><collision><origin xyz="0 0 0.15"/><geometry><box size="0.72 0.92 0.22"/></geometry></collision></link>
+<link name="left_wheel"><inertial><origin xyz="0 0 0"/><mass value="4"/><inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/></inertial><visual><origin xyz="0 0 0"/><geometry><cylinder radius="0.12" length="0.08"/></geometry></visual><collision><origin xyz="0 0 0"/><geometry><cylinder radius="0.12" length="0.08"/></geometry></collision></link>
+<joint name="left_wheel_joint" type="continuous"><parent link="base_link"/><child link="left_wheel"/><origin xyz="-0.372 0 0.12" rpy="0 1.57079632679 0"/><axis xyz="0 0 1"/></joint>
+<link name="right_wheel"><inertial><origin xyz="0 0 0"/><mass value="4"/><inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/></inertial><visual><origin xyz="0 0 0"/><geometry><cylinder radius="0.12" length="0.08"/></geometry></visual><collision><origin xyz="0 0 0"/><geometry><cylinder radius="0.12" length="0.08"/></geometry></collision></link>
+<joint name="right_wheel_joint" type="continuous"><parent link="base_link"/><child link="right_wheel"/><origin xyz="0.372 0 0.12" rpy="0 1.57079632679 0"/><axis xyz="0 0 1"/></joint>
+<link name="lidar_link"><inertial><origin xyz="0 0 0"/><mass value="1"/><inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/></inertial><visual><origin xyz="0 0 0"/><geometry><cylinder radius="0.076" length="0.065"/></geometry></visual><collision><origin xyz="0 0 0"/><geometry><cylinder radius="0.076" length="0.065"/></geometry></collision></link>
+<joint name="lidar_mount" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0 -0.24 0.36"/></joint>
+<link name="lift_link"><inertial><origin xyz="0 0 0"/><mass value="3"/><inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/></inertial><visual><origin xyz="0 0 0"/><geometry><box size="0.5184000000000001 0.6532 0.024"/></geometry></visual><collision><origin xyz="0 0 0"/><geometry><box size="0.5184000000000001 0.6532 0.024"/></geometry></collision></link>
+<joint name="lift_joint" type="prismatic"><parent link="base_link"/><child link="lift_link"/><origin xyz="0 0 0.307"/><axis xyz="0 0 1"/><limit lower="0" upper="0.075" effort="650" velocity="0.04"/></joint>
+</robot>
