@@ -99,19 +99,20 @@ export class Scene{
       if(r.load){m.box(x,.39,z,.57,.055,.55,'#b28b57',a);m.box(x,.58,z,.51,.33,.48,'#d8b377',a);m.box(x,.59,z,.055,.33,.49,'#ecd09c',a);}
       if(r.fault)m.cylinder(x,.52,z,.095,.13,'#ed7c6a','y',10);
     }
-    this.render(m,[(23-1)/2,.25,(15-1)/2],19.3,true);
+    this.render(m,[(23-1)/2,.35,(15-1)/2],22.0,true);
     for(const r of twin.robots){const x=r.px+(r.x-r.px)*alpha,z=r.pz+(r.z-r.pz)*alpha;const p=this.project([x,r.load?1.02:.75,z]);this.projections.push({...p,id:r.id});}
     this.updateLabels(twin,options);
   }
   updateLabels(twin,options){
     if(!this.labels)return;
-    if(this.labels.children.length!==twin.robots.length){
-      this.labels.replaceChildren();for(const r of twin.robots){const d=document.createElement('button');d.className='robot-label';d.type='button';d.textContent=r.id;d.addEventListener('click',e=>{e.stopPropagation();this.onSelect(r.id);});this.labels.append(d);}
+    if(this.labels.children.length!==twin.robots.length+5){
+      this.labels.replaceChildren();for(const r of twin.robots){const d=document.createElement('button');d.className='robot-label';d.type='button';d.textContent=r.id;d.addEventListener('click',e=>{e.stopPropagation();this.onSelect(r.id);});this.labels.append(d);}for(const label of ['IN-01','IN-02','OUT-01','OUT-02','CHARGERS']){const d=document.createElement('span');d.className='station-label';d.textContent=label;this.labels.append(d);}
     }
     this.projections.forEach((p,i)=>{const d=this.labels.children[i],r=twin.robots[i];d.style.left=p.x+'px';d.style.top=p.y+'px';d.className='robot-label'+(r.fault?' fault':'')+(options.selected===r.id?' selected':'');d.style.display=options.labels?'':'none';d.textContent=r.id+(r.fault?' !':'');});
+    [[-.55,.92,4],[-.55,.92,10],[22.5,.92,4],[22.5,.92,10],[10,.35,14.7]].forEach((pos,i)=>{const p=this.project(pos),d=this.labels.children[twin.robots.length+i];d.style.left=p.x+'px';d.style.top=p.y+'px';d.style.display=options.labels?'':'none';});
   }
-  renderCAD(params){
-    this.switch('cad');const m=new Mesh(),s=params.exploded?1:0,w=params.width/1000,l=params.length/1000;
+  cadMesh(params,includeDatum=true){
+    const m=new Mesh(),s=params.exploded?1:0,w=params.width/1000,l=params.length/1000;
     const h=.22; const yaw=0;
     // chassis tray/structural base (meters), battery, motor pair, wheel hubs, lift and LiDAR
     m.box(0,.075,0,w,.10,l,'#4f6f87');m.box(0,.135-s*.01,0,w-.065,.026,l-.065,'#91a8b7');
@@ -130,8 +131,25 @@ export class Scene{
     m.cylinder(0,.405+s*.82,-l*.23,.081,.09,'#32444f','y',32);m.cylinder(0,.45+s*.82,-l*.23,.08,.023,'#b9d9d4','y',32);
     if(params.payload>0&&!params.exploded){m.box(0,.42,0,w*.65,.045,l*.59,'#b58a54');m.box(0,.56,0,w*.59,.22,l*.52,'#c4a471');}
     // datum grid, architectural perspective
-    m.box(0,-.035,0,2.6,.04,2.6,'#273b48');for(let i=-6;i<=6;i++){m.box(i*.2,-.012,0,.005,.005,2.6,'#45606c');m.box(0,-.012,i*.2,2.6,.005,.005,'#45606c');}
-    this.render(m,[0,s?.57:.25,0],s?1.95:1.30,false);
+    if(includeDatum){m.box(0,-.035,0,2.6,.04,2.6,'#273b48');for(let i=-6;i<=6;i++){m.box(i*.2,-.012,0,.005,.005,2.6,'#45606c');m.box(0,-.012,i*.2,2.6,.005,.005,'#45606c');}}
+    return m;
+  }
+  /** Browser procedural concept mesh; does not claim CAD B-rep equivalence. Binary STL in mm. */
+  exportSTL(params){
+    const m=this.cadMesh({...params,exploded:false,payload:0},false),triangles=m.data.length/27;
+    const data=new ArrayBuffer(84+50*triangles),dv=new DataView(data);
+    const label='IRONWEAVE variant concept mesh (mm)';
+    for(let i=0;i<label.length;i++)dv.setUint8(i,label.charCodeAt(i));
+    dv.setUint32(80,triangles,true);
+    for(let i=0;i<triangles;i++){const base=84+i*50,start=i*27;let off=base;
+      for(let j=0;j<3;j++){dv.setFloat32(off,m.data[start+3+j],true);off+=4;}
+      for(let v=0;v<3;v++)for(let j=0;j<3;j++){dv.setFloat32(off,m.data[start+v*9+j]*1000,true);off+=4;}
+      dv.setUint16(off,0,true);
+    }return data;
+  }
+  renderCAD(params){
+    this.switch('cad');const s=params.exploded?1:0;
+    this.render(this.cadMesh(params),[0,s?.57:.25,0],s?1.95:1.30,false);
   }
   render(mesh,center,size,drawStatic){
     const {canvas,gl}=this;const rect=canvas.getBoundingClientRect(),scale=Math.min(window.devicePixelRatio||1,1.7),W=Math.max(1,Math.round(rect.width*scale)),H=Math.max(1,Math.round(rect.height*scale));

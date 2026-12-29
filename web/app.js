@@ -89,6 +89,7 @@ function updateDesign(){params=readDesign();for(const [id,val] of [['widthVal',p
 for(const id of ['width','length','payload','radius','velocity','acceleration','grade'])$(id).addEventListener('input',updateDesign);
 $('explode').addEventListener('click',()=>{exploded=!exploded;$('explode').classList.toggle('active',exploded);$('explode').textContent=exploded?'Assemble':'Explode';updateDesign();});
 $('cadReset').addEventListener('click',()=>cadScene?.view('iso'));
+$('exportVariantMesh').addEventListener('click',()=>{if(!cadScene){toast('WebGL is unavailable.',true);return;}const p=readDesign();exportFile('iw-amr-'+p.width+'x'+p.length+'-concept.stl',cadScene.exportSTL(p),'model/stl');toast('Current assembled concept mesh exported in millimeters.');});
 $('exportDesign').addEventListener('click',()=>{const p=readDesign();exportFile('ironweave-amr-design.json',JSON.stringify({width_mm:p.width,length_mm:p.length,wheel_radius_mm:Math.round(p.radius*1000),payload_kg:p.payload,speed_mps:p.speed,acceleration_mps2:p.accel,grade_percent:p.grade*100,model:mechanical({...p,width:p.width/1000}),note:'Concept estimates; regenerate STEP with engineering/cad/generate.py.'},null,2));});
 $('optimizeDesign').addEventListener('click',()=>{
  const result=optimizeDesign(readDesign());

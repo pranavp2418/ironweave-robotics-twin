@@ -12,7 +12,7 @@ An independent, browser-based robotics engineering prototype by **Pranav Chirag 
 1. Open **Live operations**. Eight autonomous mobile robots (AMRs) execute virtual pick/putaway orders across 24 inventory faces, two inbound and two outbound docks. Orbit the true 3D scene, select a robot, and inspect telemetry.
 2. Generate 10 orders or choose **Demand surge**. Close the cross-aisle and watch collision-aware route replanning. Use **Heat** to inspect traffic.
 3. Inject a LiDAR fault on a robot. The unit stops, its mission is held, and the fault is logged. Recover it; test the latched global E-stop.
-4. Visit **CAD & mechanics**. Orbit/explode the concept assembly, vary geometry, load, speed, acceleration and grade. Run **Auto-size design** to search feasible combinations, apply the envelope to new assignments, and export the design JSON.
+4. Visit **CAD & mechanics**. Orbit/explode the concept assembly, vary geometry, load, speed, acceleration and grade. Run **Auto-size design** to search feasible combinations, apply the envelope to new assignments, and export the design JSON or current conceptual STL mesh.
 5. Visit **Service & safety** to stage a simulated firmware upgrade on an idle unit and run six acceptance checks.
 6. Visit **Performance** and benchmark FIFO against adaptive dispatch on identical initial seeds.
 
@@ -95,7 +95,7 @@ python engineering/cad/generate.py --out web/assets
 python engineering/cad/generate.py --config ironweave-amr-design.json --out variants/my-design
 ```
 
-The web scene is a live procedural concept representation, not a STEP geometry importer. Static downloads are the checked baseline; export parameters and rerun the CadQuery generator for a custom variant. Motor, battery, structural and sensor components are representative placeholders. No electrical schematic, stress FEA, actuator calibration, SLAM, certified safety PLC, hardware integration or physical tests are claimed.
+The web scene is a live procedural concept representation, not a STEP geometry importer. The downloadable baseline STEP/STL are checked CAD outputs. The current variant STL is a browser-generated concept mesh; export parameters and rerun CadQuery for a custom B-rep STEP variant. Motor, battery, structural and sensor components are representative placeholders. No electrical schematic, stress FEA, actuator calibration, SLAM, certified safety PLC, hardware integration or physical tests are claimed.
 
 ## Why this project
 
